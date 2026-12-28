@@ -1,0 +1,21 @@
+name: Compiler VoltaFrance
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  compiler:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: unzip -q voltafrance-projet.zip -d projet
+      - run: chmod +x gradlew && ./gradlew assemble --no-daemon --stacktrace
+        working-directory: projet
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voltafrance-jar
+          path: projet/build/libs/*.jar
+          if-no-files-found: error
